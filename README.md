@@ -11,7 +11,7 @@ Pode errar à vontade: este repositório existe para isso.
 Você precisa ter:
 
 - o Git configurado com seu nome e e-mail ([guia de Git](https://pijunior-ufmg.github.io/pi-lib/tools/git/));
-- uma conta no GitHub com chave SSH ([guia de GitHub](https://pijunior-ufmg.github.io/pi-lib/tools/github/));
+- uma conta no GitHub com chave SSH ([Conectar ao GitHub](https://pijunior-ufmg.github.io/pi-lib/tools/conexao-HTTPS-vs-SSH/));
 - no Windows, o terminal do **Ubuntu** aberto, dentro do WSL.
 
 Confira a chave SSH:
@@ -111,7 +111,7 @@ git branch -d feat/treino-<seu-usuario>
 
 | O que aconteceu | O que fazer |
 |---|---|
-| `Permission denied (publickey)` | O GitHub não reconheceu sua chave SSH. Revise o cadastro no guia de GitHub. No Windows, a chave precisa ser criada dentro do Ubuntu. |
+| `Permission denied (publickey)` | O GitHub não reconheceu sua chave SSH. Siga [Conectar ao GitHub](https://pijunior-ufmg.github.io/pi-lib/tools/conexao-HTTPS-vs-SSH/#permission-denied-publickey). No Windows, a chave precisa ser criada dentro do Ubuntu. |
 | `Permission to Pijunior-TRAINEE/pi-treino.git denied` | Você clonou o repositório oficial, e não o seu fork. Corrija com `git remote set-url origin git@github.com:<seu-usuario>/pi-treino.git`. |
 | O Git pede usuário e senha | O clone foi feito por HTTPS. Use o mesmo comando da linha acima. |
 | Fiz o commit na `main` | Rode `git switch -c feat/treino-<seu-usuario>` e envie essa branch. O commit vai junto. |
