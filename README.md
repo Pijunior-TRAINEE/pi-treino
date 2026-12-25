@@ -6,6 +6,32 @@ Repositório de treino do **Trainee de Projetos da Pi Júnior**. Aqui você prat
 
 Pode errar à vontade: este repositório existe para isso.
 
+## As palavras novas
+
+O **Git** guarda o histórico do seu projeto no computador. O **GitHub** é o site onde esse projeto fica na nuvem e a equipe trabalha junto. Você vai fazer este caminho:
+
+```mermaid
+flowchart TB
+    O[Repositório oficial<br/>da Pi Júnior] -- 1: fork --> F[Seu fork<br/>no GitHub]
+    F -- 2: clone --> P[Pasta no seu<br/>computador]
+    P -- 3: branch e commit --> P
+    P -- 4: push --> F
+    F -- 5: Pull Request --> O
+```
+
+| Palavra | O que é |
+|---|---|
+| Repositório | A pasta do projeto com todo o histórico de mudanças. |
+| Fork | A sua cópia do repositório oficial, na sua conta do GitHub. |
+| Clone | Baixar essa cópia para o seu computador. |
+| Branch | Uma linha de trabalho separada, para não mexer direto na `main`, a linha principal. |
+| Commit | Um ponto salvo no histórico, com uma mensagem que diz o que mudou. |
+| Push | Enviar os seus commits do computador para o GitHub. |
+| Pull Request (PR) | O pedido para a equipe revisar o seu trabalho e juntá-lo ao repositório oficial. |
+| Merge | O momento em que o pedido é aceito e o seu trabalho entra no repositório oficial. |
+
+Não precisa decorar: as trilhas de Git e de GitHub explicam cada uma com calma.
+
 ## Antes de começar
 
 Você precisa ter:
@@ -28,7 +54,17 @@ Troque `<seu-usuario>` pelo seu nome de usuário do GitHub em todos os comandos.
 
 ### 1. Faça o fork e clone
 
-No alto desta página, clique em **Fork** e depois em **Create fork**. Isso cria uma cópia do repositório na sua conta. Em seguida, no terminal:
+No alto desta página, clique em **Fork** e depois em **Create fork**. Isso cria uma cópia do repositório na sua conta.
+
+![Página de um repositório no GitHub com o botão Fork marcado](imagens/gh-01-fork.png)
+
+![Tela Create a new fork, com a sua conta em Owner e o botão Create fork](imagens/gh-02-criar-fork.png)
+
+Você cai na página do **seu fork**. O endereço SSH dele fica no botão verde **Code**:
+
+![Menu do botão Code, com a aba SSH e o botão de copiar marcados](imagens/gh-03-copiar-ssh.png)
+
+Em seguida, no terminal:
 
 ```bash
 mkdir -p ~/projetos && cd ~/projetos
@@ -72,15 +108,23 @@ git push -u origin feat/treino-<seu-usuario>
 ### 5. Abra o Pull Request
 
 1. Abra o seu fork no GitHub e clique em **Compare & pull request**.
+
+   ![Aviso amarelo do GitHub com o botão Compare and pull request](imagens/gh-12-compare-pull-request.png)
+
 2. Confira os dois lados:
    - **base repository:** `Pijunior-TRAINEE/pi-treino`, branch `main`;
    - **head repository:** `<seu-usuario>/pi-treino`, branch `feat/treino-<seu-usuario>`.
+
+   ![Tela de abertura do PR: base, para onde vai, e head, de onde vem](imagens/gh-13-base-e-origem.png)
+
 3. Use o título `feat(treino): adiciona <seu-usuario>`.
 4. Preencha a lista de conferência e clique em **Create pull request**.
 
 ### 6. Responda à revisão
 
-Alguém da equipe vai comentar ou aprovar. Se pedirem um ajuste, edite o arquivo **na mesma branch** e envie de novo. O PR é atualizado sozinho:
+Alguém da equipe vai comentar ou aprovar. **Enquanto espera,** adiante as etapas 7 (Python) e 8 (Docker) do [nivelamento](https://github.com/Pijunior-TRAINEE#nivelamento-inicial): elas não dependem deste PR.
+
+Se pedirem um ajuste, edite o arquivo **na mesma branch** e envie de novo. O PR é atualizado sozinho:
 
 ```bash
 git add participantes/<seu-usuario>.md
@@ -105,7 +149,7 @@ git branch -d feat/treino-<seu-usuario>
 - [ ] O seu arquivo está na pasta `participantes/` do repositório oficial.
 - [ ] A sua `main` local está atualizada e a branch do treino foi apagada.
 
-**Próximo passo:** volte ao [nivelamento inicial](https://github.com/Pijunior-TRAINEE#nivelamento-inicial) e siga para Python com `uv`. Nas trilhas, o fluxo é o mesmo; só mudam a pasta e o nome da branch.
+**Próximo passo:** volte ao [nivelamento inicial](https://github.com/Pijunior-TRAINEE#nivelamento-inicial) e siga para Python com `uv`. Depois, comece a primeira trilha da [jornada](https://github.com/Pijunior-TRAINEE#nossa-jornada). Nas trilhas, o fluxo é o mesmo; só mudam a pasta e o nome da branch.
 
 ## Se algo der errado
 
@@ -118,6 +162,8 @@ git branch -d feat/treino-<seu-usuario>
 | O PR mostra arquivos que não são meus | Confira se a branch saiu da `main` atualizada e peça ajuda no próprio PR. |
 
 Travou em outro ponto? Anote o comando e a mensagem de erro, e siga a [escada de ajuda](https://github.com/Pijunior-TRAINEE#como-lidar-com-um-problema).
+
+> **Sobre as imagens:** adaptadas da [documentação do GitHub](https://docs.github.com/pt), © GitHub, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), com marcações nossas; a tela de criação do fork é uma captura do próprio site.
 
 ---
 
